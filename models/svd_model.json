@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "cv_rmse": 0.935,
+    "cv_mae": 0.7372
+  },
+  "training": {
+    "dataset": "ml-100k",
+    "n_ratings": 100000,
+    "seed": 42,
+    "params": {
+      "n_factors": 100,
+      "n_epochs": 20,
+      "lr_all": 0.005,
+      "reg_all": 0.02
+    },
+    "python": "3.11.14",
+    "numpy": "1.26.2",
+    "scikit_surprise": "1.1.5"
+  }
+}

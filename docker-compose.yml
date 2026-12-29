@@ -1,0 +1,20 @@
+# =============================================================================
+# Docker Compose configuration for Movie Rating Prediction API
+# DDM501 - Lab 1: First ML Product
+#
+# Port 8000 already in use? Run: API_PORT=8010 docker compose up -d
+# =============================================================================
+
+services:
+  api:
+    build: .
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      # A retrained model is picked up with: docker compose restart api
+      - ./models:/app/models:ro
+    environment:
+      - MODEL_PATH=/app/models/svd_model.pkl
+      - MODEL_VERSION=${MODEL_VERSION:-1.0.0}
+    # The health check is defined in the Dockerfile
+    restart: unless-stopped
