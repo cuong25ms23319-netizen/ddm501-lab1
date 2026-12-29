@@ -8,6 +8,7 @@ DDM501 - Lab 1: First ML Product
 |---|---|
 | Lê Lâm Vĩnh | 25MS23328 |
 | Nguyễn Huy Cường | 25MS23319 |
+| Nguyễn Đức Minh Khoa | 25MS23333 |
 
 A REST API that predicts the rating (1 to 5) a user would give to a movie. The
 model is a matrix factorization (SVD) trained on MovieLens 100K: 100,000 ratings
