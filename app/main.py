@@ -8,16 +8,16 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import API_TITLE, API_DESCRIPTION, API_VERSION, MODEL_VERSION
+from app.config import API_DESCRIPTION, API_TITLE, API_VERSION, MODEL_VERSION
 from app.model import MovieRatingModel
 from app.schemas import (
-    PredictionRequest,
-    PredictionResponse,
-    HealthResponse,
     BatchPredictionRequest,
     BatchPredictionResponse,
     ErrorResponse,
+    HealthResponse,
     ModelInfoResponse,
+    PredictionRequest,
+    PredictionResponse,
 )
 
 # Setup logging

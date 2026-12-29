@@ -23,6 +23,13 @@ from 943 users on 1,682 movies.
 - Docker with Docker Compose, **or**
 - Python 3.11. The pinned pandas and numpy have no packages for Python 3.13 and later.
 
+## Get the code
+
+```bash
+git clone https://github.com/cuong25ms23319-netizen/ddm501-lab1.git
+cd ddm501-lab1
+```
+
 ## Run with Docker
 
 ```bash
@@ -84,6 +91,8 @@ curl -X POST http://localhost:8000/predict/batch \
   -d '{"predictions": [{"user_id": "196", "movie_id": "242"}, {"user_id": "22", "movie_id": "50"}]}'
 ```
 
+![Swagger UI](docs/images/swagger.png)
+
 ### Errors
 
 | Status | When |
@@ -130,9 +139,23 @@ missing or corrupt model file, and 500 and 503 responses.
 │   └── svd_model.json     # Its metrics and training details
 ├── scripts/train_model.py # Training script
 ├── tests/test_api.py
+├── docs/images/           # Swagger screenshot
 ├── Dockerfile
 └── docker-compose.yml
 ```
+
+## Where to find each requirement
+
+| Requirement | Where |
+|---|---|
+| Trained model and loading code | `models/svd_model.pkl`, `app/model.py` |
+| Ratings between 1 and 5 | `MovieRatingModel.predict()`, `TestPredictEndpoint` |
+| Error handling | `app/model.py`, `require_model()` in `app/main.py`, `TestErrorHandling` |
+| `/health` and `/predict` | `app/main.py` |
+| Input validation | `app/schemas.py`, `test_predict_invalid_input_returns_422` |
+| Docker and health check | `Dockerfile`, `docker-compose.yml` |
+| Happy path and edge case tests | `tests/test_api.py` |
+| API documentation | `/docs`, with examples from `app/schemas.py` |
 
 ## Notes
 

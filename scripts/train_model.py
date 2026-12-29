@@ -39,7 +39,7 @@ def strip_ratings(model):
     has seen, so the IDs are kept and predictions do not change.
     """
     trainset = model.trainset
-    trainset.global_mean  # Computed on first access, so read it before removal
+    _ = trainset.global_mean  # Computed on first access, so read it before removal
     trainset.ur = dict.fromkeys(trainset.ur, ())
     trainset.ir = dict.fromkeys(trainset.ir, ())
 
@@ -63,8 +63,8 @@ def main():
     print("\n[1/4] Loading MovieLens 100K dataset...")
     data = Dataset.load_builtin('ml-100k', prompt=False)
     print("      Dataset loaded successfully!")
-    print(f"      - This dataset contains 100,000 ratings")
-    print(f"      - From 943 users on 1,682 movies")
+    print("      - This dataset contains 100,000 ratings")
+    print("      - From 943 users on 1,682 movies")
     
     # ==========================================================================
     # Step 2: Cross-validation
@@ -83,7 +83,7 @@ def main():
         verbose=True
     )
     
-    print(f"\n      Cross-validation results:")
+    print("\n      Cross-validation results:")
     print(f"      - Mean RMSE: {cv_results['test_rmse'].mean():.4f}")
     print(f"      - Mean MAE:  {cv_results['test_mae'].mean():.4f}")
     
@@ -141,7 +141,7 @@ def main():
     test_movie = "242"
     prediction = model.predict(test_user, test_movie)
     
-    print(f"\nSample prediction:")
+    print("\nSample prediction:")
     print(f"  User ID:           {test_user}")
     print(f"  Movie ID:          {test_movie}")
     print(f"  Predicted Rating:  {prediction.est:.2f}")
